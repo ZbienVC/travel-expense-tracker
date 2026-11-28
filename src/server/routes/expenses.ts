@@ -5,6 +5,7 @@ import logger from '../logger';
 import fs from 'fs';
 import path from 'path';
 import multer from 'multer';
+import { isCategory, isNotFoundError, isReceiptPath, isSafeId, parseAmount, parseDate } from '../validation';
 
 const router: Router = express.Router();
 
@@ -35,9 +36,10 @@ router.post('/scan', upload.single('receipt'), async (req: Request, res: Respons
 
     const { userId } = req.body;
 
-    if (!userId) {
+    // The user id becomes a folder name below, so only allow safe characters.
+    if (!isSafeId(userId)) {
       fs.unlinkSync(req.file.path);
-      return res.status(400).json({ error: 'userId is required' });
+      return res.status(400).json({ error: 'A valid userId is required' });
     }
 
     // Verify user exists
@@ -102,15 +104,33 @@ router.post('/', async (req: Request, res: Response) => {
       });
     }
 
+    const parsedAmount = parseAmount(amount);
+    const parsedDate = parseDate(date);
+    if (!isSafeId(userId) || (tripId && !isSafeId(tripId))) {
+      return res.status(400).json({ error: 'Invalid userId or tripId' });
+    }
+    if (parsedAmount === null) {
+      return res.status(400).json({ error: 'Amount must be a number above 0' });
+    }
+    if (!isCategory(category)) {
+      return res.status(400).json({ error: 'Unknown category' });
+    }
+    if (!parsedDate) {
+      return res.status(400).json({ error: 'Invalid date' });
+    }
+    if (receiptUrl && !isReceiptPath(receiptUrl)) {
+      return res.status(400).json({ error: 'Invalid receipt link' });
+    }
+
     const expense = await prisma.expense.create({
       data: {
         userId,
         tripId: tripId || null,
-        amount: parseFloat(amount),
+        amount: parsedAmount,
         currency: 'USD',
         category,
-        description: description || '',
-        date: new Date(date),
+        description: typeof description === 'string' ? description.slice(0, 1000) : '',
+        date: parsedDate,
         receiptUrl: receiptUrl || null,
         ocrData: ocrData ? JSON.stringify(ocrData) : null,
       },
@@ -175,18 +195,33 @@ router.put('/:id', async (req: Request, res: Response) => {
     const { id } = req.params;
     const { amount, category, description, date } = req.body;
 
+    const parsedAmount = amount !== undefined && amount !== '' ? parseAmount(amount) : undefined;
+    const parsedDate = date ? parseDate(date) : undefined;
+    if (parsedAmount === null) {
+      return res.status(400).json({ error: 'Amount must be a number above 0' });
+    }
+    if (category && !isCategory(category)) {
+      return res.status(400).json({ error: 'Unknown category' });
+    }
+    if (parsedDate === null) {
+      return res.status(400).json({ error: 'Invalid date' });
+    }
+
     const expense = await prisma.expense.update({
       where: { id },
       data: {
-        ...(amount && { amount: parseFloat(amount) }),
+        ...(parsedAmount !== undefined && { amount: parsedAmount }),
         ...(category && { category }),
-        ...(description && { description }),
-        ...(date && { date: new Date(date) }),
+        ...(typeof description === 'string' && description && { description: description.slice(0, 1000) }),
+        ...(parsedDate && { date: parsedDate }),
       },
     });
 
     return res.json(expense);
   } catch (error) {
+    if (isNotFoundError(error)) {
+      return res.status(404).json({ error: 'Expense not found' });
+    }
     logger.error(`Expense update error: ${error}`);
     return res.status(500).json({ error: 'Failed to update expense' });
   }
@@ -206,6 +241,9 @@ router.delete('/:id', async (req: Request, res: Response) => {
 
     return res.json({ success: true });
   } catch (error) {
+    if (isNotFoundError(error)) {
+      return res.status(404).json({ error: 'Expense not found' });
+    }
     logger.error(`Expense delete error: ${error}`);
     return res.status(500).json({ error: 'Failed to delete expense' });
   }
