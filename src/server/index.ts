@@ -9,6 +9,7 @@ import analyticsRoutes from './routes/analytics';
 import expensesRoutes from './routes/expenses';
 import segmentsRoutes from './routes/segments';
 import tripsRoutes from './routes/trips';
+import { BODY_LIMIT, buildCorsOptions, parseAllowedOrigins, securityHeaders } from './security';
 
 // Load environment variables
 dotenv.config();
@@ -18,9 +19,12 @@ const PORT = process.env.PORT || 3001;
 const prisma = new PrismaClient();
 
 // Global middleware
-app.use(cors());
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ limit: '50mb', extended: true }));
+// Set CORS_ORIGINS to a comma separated list of allowed site origins.
+app.use(securityHeaders);
+app.use(cors(buildCorsOptions(parseAllowedOrigins(process.env.CORS_ORIGINS, process.env.NODE_ENV))));
+// Receipts upload as multipart files (see routes/expenses.ts), so JSON stays small.
+app.use(express.json({ limit: BODY_LIMIT }));
+app.use(express.urlencoded({ limit: BODY_LIMIT, extended: true }));
 
 // Logging middleware
 app.use((req: Request, _res: Response, next: NextFunction) => {
