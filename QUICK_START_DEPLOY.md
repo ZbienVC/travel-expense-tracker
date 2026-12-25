@@ -2,7 +2,7 @@
 
 **Time to Deploy:** 30 minutes  
 **Difficulty:** Easy  
-**Status:** All files ready ✅
+**Status:** Not deployed yet; the API has no sign-in (see the Status section in `README.md`)
 
 ---
 
@@ -199,7 +199,7 @@ curl https://travel-expense-tracker.up.railway.app/health
 ✅ Live Mobile App
    https://expo.dev/@zach/travel-expense-tracker
 
-✅ Fully Functional System
+✅ Working Test Setup (no sign-in yet, not for real users)
    - Create trips
    - Add expenses
    - Scan receipts
@@ -274,7 +274,7 @@ GET    https://travel-expense-tracker.up.railway.app/api/analytics/trip/:id
 | Railway setup | `docs/DATABASE_SETUP.md` |
 | Google APIs | `docs/GOOGLE_VISION_SETUP.md` + `docs/GOOGLE_MAPS_SETUP.md` |
 | Testing | `PRODUCTION_DEPLOYMENT.md` → Testing Instructions |
-| Troubleshooting | `DEPLOYMENT_READY.md` → Troubleshooting section |
+| Troubleshooting | `README.md` → Troubleshooting |
 
 ---
 
@@ -363,26 +363,16 @@ T+30   ─→ DONE! 🎉
   
 - **Stuck?** Read the detailed guides:
   - `PRODUCTION_DEPLOYMENT.md` (comprehensive)
-  - `DEPLOYMENT_READY.md` (reference)
   - `docs/` folder (specific topics)
 
 ---
 
-## 🎉 Ready?
+## Before You Share It
 
-```
-You have:
-✅ Code deployed
-✅ Backend running
-✅ Frontend live
-✅ Mobile app working
-✅ Database connected
-✅ APIs responding
-
-Status: READY FOR PRODUCTION ✅
-
-LET'S GO! 🚀
-```
+Once the steps above work, you should have the backend, database and mobile app
+running. That is a test setup, not one for real users: the API has no sign-in
+yet, so anyone who can reach the server can read and change every trip and
+expense. See the Status section in `README.md`.
 
 ---
 

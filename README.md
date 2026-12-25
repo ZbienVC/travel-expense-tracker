@@ -2,6 +2,18 @@
 
 AI-powered travel expense tracking app with receipt OCR scanning, analytics dashboard, and distance tracking.
 
+## Status
+
+Work in progress; not deployed. What works and what is left:
+
+- `npm ci`, lint, type check and the 24 backend tests pass (fixed in #2, #3, #4).
+- `npm run build` makes the web page in `dist/client` and compiles the server
+  to `dist/server`, which `npm start`, the Dockerfile and `railway.json` run.
+- The API has no sign-in yet (`AUTH_ENABLED` is not read by the code). Anyone
+  who can reach the server can read and change every trip and expense, so do
+  not put it on the public internet until sign-in is added.
+- Receipt scanning and maps need Google Cloud keys (see `.env.example`).
+
 ## Features ✨
 
 ### Phase 1 - MVP ✅
