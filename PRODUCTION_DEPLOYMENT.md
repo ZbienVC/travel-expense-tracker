@@ -1,6 +1,6 @@
 # Travel Expense Tracker - Production Deployment Guide
 
-**Status:** Ready for Production Deployment  
+**Status:** Not deployed yet. The API has no sign-in, so read the Status section in `README.md` before putting it online.  
 **Last Updated:** March 14, 2026  
 **Version:** 0.1.0
 

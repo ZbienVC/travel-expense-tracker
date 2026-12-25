@@ -290,19 +290,19 @@ For issues:
 - **Complete Backend**: 5 route files, 2 service integrations
 - **Complete Frontend**: 6 pages, 1 component, 8 CSS files
 - **Real APIs**: Google Vision & Maps integration
-- **Production Ready**: Error handling, validation, logging
-- **Well Documented**: README, FEATURES, this guide
+- **Error handling, validation, logging**: in place on the server
+- **Documented**: README and this guide
 
-## 🎉 Project Complete!
+## Status
 
-All Phase 2 deliverables are implemented, tested, and ready for deployment.
+Phase 2 features are built and the backend tests pass, but the app is not
+deployed and the API has no sign-in yet. See the Status section in `README.md`
+before putting it online.
 
-**Status:** ✅ READY FOR PRODUCTION
-
-Next: Deploy to cloud infrastructure or continue to Phase 3 features.
+Next: add sign-in, then deploy or continue to Phase 3 features.
 
 ---
 
 *Built on: 2024-03-14*  
 *Phase 2 Completion Time: Complete in single session*  
-*Ready for: User testing, deployment, Phase 3 planning*
+*Next up: sign-in, then testing and deployment*
