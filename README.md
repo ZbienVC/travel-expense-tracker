@@ -104,13 +104,13 @@ npm run dev
 ```
 
 Frontend: http://localhost:5173  
-Backend API: http://localhost:3001
+Backend API: http://localhost:3000 (the server reads `PORT`; it defaults to 3000, the same port the Dockerfile and `railway.json` use. If you change it, also change the `/api` proxy target in `vite.config.ts`.)
 
 ## API Examples
 
 ### Get Trip Analytics
 ```bash
-curl http://localhost:3001/api/analytics/trip/{tripId}
+curl http://localhost:3000/api/analytics/trip/{tripId}
 ```
 
 **Response:**
@@ -149,7 +149,7 @@ curl http://localhost:3001/api/analytics/trip/{tripId}
 
 ### Scan Receipt
 ```bash
-curl -X POST http://localhost:3001/api/expenses/scan \
+curl -X POST http://localhost:3000/api/expenses/scan \
   -F "receipt=@receipt.jpg" \
   -F "userId=user-123" \
   -F "tripId=trip-123"
@@ -172,7 +172,7 @@ curl -X POST http://localhost:3001/api/expenses/scan \
 
 ### Add Travel Segment
 ```bash
-curl -X POST http://localhost:3001/api/segments \
+curl -X POST http://localhost:3000/api/segments \
   -H "Content-Type: application/json" \
   -d '{
     "tripId": "trip-123",
@@ -323,11 +323,11 @@ npm run type-check      # TypeScript check
 - Receipt not clearly visible
 - Try different angle/lighting
 
-### "Port 3001/5173 already in use"
+### "Port 3000/5173 already in use"
 ```bash
 # Kill process on port
-lsof -ti:3001 | xargs kill -9  # macOS/Linux
-netstat -ano | findstr :3001   # Windows
+lsof -ti:3000 | xargs kill -9  # macOS/Linux
+netstat -ano | findstr :3000   # Windows
 ```
 
 ## Contributing
