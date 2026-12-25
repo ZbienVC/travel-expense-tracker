@@ -15,7 +15,7 @@ import { BODY_LIMIT, buildCorsOptions, parseAllowedOrigins, securityHeaders } fr
 dotenv.config();
 
 const app: Express = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 const prisma = new PrismaClient();
 
 // Global middleware

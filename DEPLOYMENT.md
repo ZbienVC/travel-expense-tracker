@@ -91,7 +91,7 @@ npm run dev
 ```
 
 Frontend: http://localhost:5173
-Backend API: http://localhost:3001
+Backend API: http://localhost:3000
 
 ## 📋 Complete Feature List
 
