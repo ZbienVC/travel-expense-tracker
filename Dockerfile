@@ -33,8 +33,8 @@ COPY prisma ./prisma
 # Copy built files from builder
 COPY --from=builder /app/dist ./dist
 
-# Copy the database client made in the builder (the prisma CLI is a dev dependency,
-# so running it here would download an unpinned copy)
+# Copy the database client made in the builder, so the final image does not need
+# to run prisma generate itself
 COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
 # Expose port
